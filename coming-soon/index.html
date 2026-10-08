@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12100 Cycling Studio — Il sito sta arrivando</title>
+<meta name="description" content="12100 Cycling Studio, bike shop e officina a Cuneo. Il nuovo sito è in allestimento: intanto l'officina è aperta, in Via San Giovanni Bosco 10.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="12100 Cycling Studio">
+<meta property="og:title" content="12100 Cycling Studio — Il sito sta arrivando">
+<meta property="og:description" content="Bike shop e officina a Cuneo. Il nuovo sito è in allestimento.">
+<meta property="og:image" content="img/og-image.png">
+<link rel="icon" href="img/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/big-shoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Big Shoulders';src:url('fonts/big-shoulders-latin.woff2') format('woff2');font-weight:100 900;font-display:swap;font-style:normal}
+@font-face{font-family:'Big Shoulders Stencil';src:url('fonts/big-shoulders-stencil-latin.woff2') format('woff2');font-weight:100 900;font-display:swap;font-style:normal}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/ibm-plex-sans-latin.woff2') format('woff2');font-weight:100 700;font-display:swap;font-style:normal}
+
+:root{
+  --ink:#0E0F11; --ink-2:#16181B; --ink-3:#23262A;
+  --alu:#E9E8E4; --alu-2:#DEDDD8; --paper:#F6F5F2;
+  --kraft:#D8C49F; --kraft-2:#C4AC82;
+  --blue:#2B3BFF; --blue-2:#1F2DE0;
+  --muted:#5C6066;
+  --f-display:'Big Shoulders','Arial Narrow','Helvetica Neue',sans-serif;
+  --f-stencil:'Big Shoulders Stencil','Big Shoulders','Arial Narrow',sans-serif;
+  --f-text:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --slat:26px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--ink);
+  color:var(--alu);
+  font-family:var(--f-text);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+
+/* ── la serranda: lamiera a doghe, chiusa sul negozio ─────────────── */
+.serranda{
+  position:fixed; inset:0;
+  background:
+    /* luce che filtra da sotto */
+    linear-gradient(to top, rgba(43,59,255,.22) 0, rgba(43,59,255,0) 16vh),
+    /* doghe */
+    repeating-linear-gradient(
+      to bottom,
+      #2A2D32 0, #2A2D32 2px,
+      #40444B 2px, #40444B 4px,
+      #22252A 4px, #22252A calc(var(--slat) - 5px),
+      #171A1E calc(var(--slat) - 5px), #171A1E calc(var(--slat) - 2px),
+      #0C0D0F calc(var(--slat) - 2px), #0C0D0F var(--slat)
+    ),
+    var(--ink);
+  transform-origin:top center;
+  animation:cala 1.15s var(--ease) both;
+}
+@keyframes cala{from{transform:translateY(-14%) scaleY(.86)}to{transform:none}}
+
+/* graffi e usura, niente grana finta: solo luce radente */
+.serranda::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.10), transparent 60%),
+    radial-gradient(90% 60% at 50% 115%, rgba(0,0,0,.55), transparent 60%);
+  pointer-events:none;
+}
+/* guide laterali */
+.serranda::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(to right, #0A0B0D 0, #0A0B0D 14px, transparent 14px),
+    linear-gradient(to left,  #0A0B0D 0, #0A0B0D 14px, transparent 14px);
+  box-shadow:inset 15px 0 12px -12px rgba(0,0,0,.9), inset -15px 0 12px -12px rgba(0,0,0,.9);
+  pointer-events:none;
+}
+
+/* ── l'avviso di carta, attaccato con lo scotch ───────────────────── */
+.scena{
+  position:relative; z-index:2;
+  min-height:100%;
+  display:grid; place-items:center;
+  padding:clamp(28px,5vw,48px) clamp(16px,5vw,48px) clamp(64px,10vh,88px);
+}
+.avviso{
+  position:relative;
+  width:min(560px,100%);
+  background:
+    linear-gradient(180deg, var(--paper) 0, #EFEDE7 100%);
+  color:var(--ink);
+  padding:clamp(28px,5vw,44px) clamp(22px,5vw,40px) clamp(24px,4vw,34px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.5) inset,
+    0 18px 40px -18px rgba(0,0,0,.85),
+    0 2px 0 rgba(0,0,0,.35);
+  transform:rotate(-.9deg);
+  animation:appare .8s .35s var(--ease) both;
+}
+@keyframes appare{from{opacity:0;transform:rotate(-3.4deg) translateY(18px)}to{opacity:1;transform:rotate(-.9deg)}}
+/* lo scotch */
+.scotch{
+  position:absolute; top:-15px; width:104px; height:30px;
+  background:rgba(236,236,230,.42);
+  border-left:1px solid rgba(255,255,255,.35);
+  border-right:1px solid rgba(255,255,255,.35);
+  backdrop-filter:none;
+  box-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.scotch--sx{left:-26px; transform:rotate(-38deg)}
+.scotch--dx{right:-26px; transform:rotate(38deg)}
+
+.testata{
+  display:flex; align-items:center; gap:12px;
+  padding-bottom:14px; margin-bottom:20px;
+  border-bottom:1.5px solid rgba(14,15,17,.18);
+}
+.testata img{width:26px;height:26px;object-fit:contain;display:block}
+.marchio{background:var(--ink);padding:7px 8px;display:grid;place-items:center;flex:none}
+.testata b{
+  font-family:var(--f-display); font-weight:700;
+  font-size:19px; letter-spacing:.06em; text-transform:uppercase;
+}
+.testata span{
+  margin-left:auto; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted);
+}
+
+.avviso h1{
+  font-family:var(--f-stencil); font-weight:700;
+  font-size:clamp(42px,11vw,72px); line-height:.9;
+  margin:0 0 14px; text-transform:uppercase; letter-spacing:.005em;
+}
+.avviso h1 em{font-style:normal; color:var(--blue); display:block}
+.avviso p{
+  margin:0 0 22px; max-width:42ch;
+  font-size:clamp(14.5px,1.6vw,16px); line-height:1.6; color:var(--ink-3);
+}
+
+.riga{
+  display:flex; flex-wrap:wrap; gap:6px 18px;
+  padding-top:16px; border-top:1.5px dashed rgba(14,15,17,.22);
+  font-size:13.5px; line-height:1.5; color:var(--ink-2);
+}
+.riga b{font-weight:600}
+.riga a{color:var(--ink); text-decoration:none; border-bottom:1.5px solid var(--blue)}
+.riga a:hover{color:var(--blue-2); border-bottom-color:var(--blue-2)}
+
+.azioni{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 4px}
+.btn{
+  font-family:var(--f-display); font-weight:700;
+  font-size:15px; letter-spacing:.08em; text-transform:uppercase;
+  padding:13px 20px; text-decoration:none; display:inline-block;
+  transition:transform .18s var(--ease), background-color .18s, color .18s, box-shadow .18s;
+}
+.btn--pieno{background:var(--ink); color:var(--alu)}
+.btn--pieno:hover{background:var(--blue); transform:translateY(-2px)}
+.btn--vuoto{color:var(--ink); box-shadow:inset 0 0 0 1.5px rgba(14,15,17,.4)}
+.btn--vuoto:hover{box-shadow:inset 0 0 0 1.5px var(--blue); color:var(--blue-2); transform:translateY(-2px)}
+
+/* targhetta in basso, come il cartellino appeso al manubrio */
+.nota{
+  position:fixed; left:0; right:0; bottom:0; z-index:3;
+  padding:12px clamp(16px,5vw,32px);
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(233,232,228,.5);
+  border-top:1px solid rgba(233,232,228,.12);
+  background:linear-gradient(to top, rgba(14,15,17,.9), rgba(14,15,17,0));
+}
+.nota a{color:rgba(233,232,228,.78); text-decoration:none}
+.nota a:hover{color:#fff}
+
+@media (max-width:560px){
+  :root{--slat:20px}
+  .scotch{width:84px}
+  .testata span{display:none}
+  .azioni .btn{flex:1 1 100%; text-align:center}
+  .riga{flex-direction:column; gap:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .serranda,.avviso{animation:none}
+  .avviso{transform:rotate(-.9deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="serranda" aria-hidden="true"></div>
+
+<main class="scena">
+  <article class="avviso">
+    <i class="scotch scotch--sx" aria-hidden="true"></i>
+    <i class="scotch scotch--dx" aria-hidden="true"></i>
+
+    <header class="testata">
+      <span class="marchio"><img src="img/logo-mark.png" alt=""></span>
+      <b>12100 Cycling Studio</b>
+      <span>Cuneo</span>
+    </header>
+
+    <h1>Chiuso<em>per sito</em></h1>
+
+    <p>Stiamo montando il nuovo sito pezzo per pezzo: catalogo, officina e prenotazione tagliandi. Nel frattempo la saracinesca vera è alzata e le bici si aggiustano come sempre.</p>
+
+    <div class="azioni">
+      <a class="btn btn--pieno" href="tel:+393337648755">Chiama l'officina</a>
+      <a class="btn btn--vuoto" href="https://www.instagram.com/12100cyclingstudio/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+
+    <div class="riga">
+      <span><b>Officina</b> Via San Giovanni Bosco 10, Cuneo</span>
+      <span><b>Telefono</b> <a href="tel:+393337648755">333 764 8755</a></span>
+    </div>
+  </article>
+</main>
+
+<footer class="nota">
+  <span>Bike shop &amp; officina — Cuneo</span>
+  <span>Sito in allestimento</span>
+</footer>
+
+</body>
+</html>
