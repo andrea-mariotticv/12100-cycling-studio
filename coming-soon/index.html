@@ -6,6 +6,7 @@
 <title>12100 Cycling Studio — Il nuovo sito sta arrivando</title>
 <meta name="description" content="12100 Cycling Studio, bike shop e officina a Cuneo. Il nuovo sito è in costruzione. L'officina è aperta: Via San Giovanni Bosco 10, Cuneo.">
 <meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#E9E8E4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="12100 Cycling Studio">
 <meta property="og:title" content="12100 Cycling Studio — Il nuovo sito sta arrivando">
@@ -16,224 +17,506 @@
 <link rel="preload" href="fonts/big-shoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Big Shoulders';src:url('fonts/big-shoulders-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Big Shoulders Stencil';src:url('fonts/big-shoulders-stencil-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'IBM Plex Sans';src:url('fonts/ibm-plex-sans-latin.woff2') format('woff2');font-weight:100 700;font-display:swap}
+/* Font del sito, serviti da qui: Big Shoulders e IBM Plex Sans, licenza SIL OFL 1.1. */
+@font-face{font-family:'Big Shoulders';font-style:normal;font-weight:500 900;font-display:swap;src:url("fonts/big-shoulders-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Big Shoulders';font-style:normal;font-weight:500 900;font-display:swap;src:url("fonts/big-shoulders-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-stretch:85% 100%;font-display:swap;src:url("fonts/ibm-plex-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-stretch:85% 100%;font-display:swap;src:url("fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
+/* Variabili, tipografia, bottoni e disegno: gli stessi del sito (assets/css/style.css). */
 :root{
+  --alu:#E9E8E4; --alu-2:#DEDDD8; --paper:#F6F5F2;
+  --kraft:#D8C49F; --kraft-2:#C4AC82;
   --ink:#0E0F11; --ink-2:#16181B; --ink-3:#23262A;
-  --alu:#E9E8E4; --alu-2:#DEDDD8;
-  --kraft:#D8C49F;
-  --blue:#2B3BFF; --blue-lite:#8B94FF;
-  --muted:#9DA1A8;
-  --line:rgba(233,232,228,.16);
+  --muted:#5C6066; --muted-dark:#9DA1A8;
+  --line:rgba(14,15,17,.14); --line-dark:rgba(233,232,228,.16);
+  --blue:#2B3BFF; --blue-2:#1F2DE0; --blue-lite:#8B94FF;
   --f-display:'Big Shoulders','Arial Narrow','Helvetica Neue',sans-serif;
-  --f-stencil:'Big Shoulders Stencil','Big Shoulders','Arial Narrow',sans-serif;
   --f-text:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(16px,4vw,56px);
   --ease:cubic-bezier(.22,1,.36,1);
-  --pad:clamp(20px,5vw,72px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%}
 body{
-  margin:0; min-height:100%; min-height:100svh;
-  background:
-    radial-gradient(130% 90% at 18% 0%, #1B1E23 0, rgba(27,30,35,0) 62%),
-    var(--ink);
-  color:var(--alu);
-  font-family:var(--f-text);
+  margin:0; min-height:100svh;
+  background:var(--alu); color:var(--ink);
+  font-family:var(--f-text); font-size:clamp(16px,1.05vw,18px); line-height:1.55;
   -webkit-font-smoothing:antialiased;
   display:flex; flex-direction:column;
+  overflow-x:hidden;
+}
+.wrap{padding-inline:var(--pad); width:100%}
+
+/* --------------------------------------------------------------- logo
+   Il logo ufficiale usato come maschera: prende il colore del testo. */
+.logo{display:inline-flex; align-items:center; text-decoration:none; color:var(--ink); line-height:1}
+.logo__full{
+  display:block; flex:none; background-color:currentColor;
+  width:clamp(118px,10.5vw,178px); aspect-ratio:593/514;
+  -webkit-mask:url("img/logo-full.png") center / contain no-repeat;
+  mask:url("img/logo-full.png") center / contain no-repeat;
 }
 
-/* ── testata ──────────────────────────────────────────────── */
+/* --------------------------------------------------------------- testa */
 .top{
-  padding:clamp(16px,2.8vh,30px) var(--pad) 0;
-  display:flex; align-items:flex-start; justify-content:space-between; gap:20px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  padding-top:clamp(13px,2.3vh,24px);
 }
-.logo{
-  width:clamp(132px,min(15vw,19vh),208px); height:auto; display:block;
-  animation:sale .9s var(--ease) both;
+.status{
+  margin:0; display:inline-flex; align-items:center; gap:9px;
+  font-stretch:85%; font-weight:600; font-size:12.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  text-align:right;
 }
-.luogo{
-  font-family:var(--f-display); font-weight:600;
-  font-size:clamp(12px,1.3vw,14px); letter-spacing:.2em; text-transform:uppercase;
-  color:var(--muted); text-align:right; line-height:1.5; padding-top:6px;
-  animation:sale .9s .1s var(--ease) both;
-}
+.status__wheel{width:17px; height:17px; flex:none; fill:none; stroke:var(--blue); stroke-width:1.6; animation:gira 9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
 
-/* ── blocco centrale ──────────────────────────────────────── */
-.centro{
-  flex:1 1 auto; min-height:0; display:flex; align-items:center;
-  padding:clamp(20px,3.6vh,52px) var(--pad);
+/* --------------------------------------------------------------- tipografia del sito */
+.kicker{
+  margin:0 0 18px; color:var(--blue);
+  font-stretch:85%; font-weight:600; font-size:12.5px;
+  letter-spacing:.16em; text-transform:uppercase;
 }
-.testo{max-width:min(720px,100%)}
+.hero__title{
+  margin:0;
+  font-family:var(--f-display); font-weight:800;
+  font-size:clamp(52px,min(8.4vw,13.4vh),168px);
+  line-height:.84; letter-spacing:-.005em; text-transform:uppercase;
+}
+.hero__title > span{display:block}
+.hero__l2{padding-left:.5em}
+.hero__lead{font-size:clamp(17px,1.2vw,20px); line-height:1.4; font-weight:500; letter-spacing:-.01em; margin:0 0 12px}
+.hero__dealer{color:var(--muted); margin:0 0 20px}
+.hero__dealer strong{color:var(--ink); font-weight:600}
 
-.insegna{
-  display:inline-flex; align-items:center; gap:10px;
-  font-family:var(--f-display); font-weight:700;
-  font-size:13px; letter-spacing:.24em; text-transform:uppercase;
-  color:var(--kraft); margin:0 0 clamp(12px,2vh,22px);
-  animation:sale .9s .18s var(--ease) both;
-}
-.insegna::before{
-  content:""; width:38px; height:2px; background:var(--kraft); display:block;
-}
-
-h1{
-  font-family:var(--f-stencil); font-weight:700;
-  font-size:clamp(46px,min(9.4vw,13vh),132px); line-height:.86;
-  margin:0 0 clamp(14px,2.2vh,26px);
-  text-transform:uppercase; letter-spacing:-.005em;
-}
-h1 span{display:block; animation:sale 1s var(--ease) both}
-h1 span:nth-child(1){animation-delay:.24s}
-h1 span:nth-child(2){animation-delay:.32s; color:var(--blue-lite)}
-
-.sotto{
-  font-size:clamp(14.5px,min(1.5vw,2.2vh),18px); line-height:1.6;
-  color:#C7CAD0; max-width:52ch; margin:0 0 clamp(20px,3vh,34px);
-  animation:sale 1s .4s var(--ease) both;
-}
-.sotto b{color:var(--alu); font-weight:600}
-
-.azioni{
-  display:flex; flex-wrap:wrap; gap:12px;
-  animation:sale 1s .48s var(--ease) both;
-}
+/* --------------------------------------------------------------- bottoni del sito */
 .btn{
-  font-family:var(--f-display); font-weight:700;
-  font-size:16px; letter-spacing:.09em; text-transform:uppercase;
-  padding:15px 24px; text-decoration:none; display:inline-block;
-  transition:transform .2s var(--ease), background-color .2s, color .2s, box-shadow .2s;
+  --bg:var(--ink); --fg:var(--alu); --hv:var(--blue); --hv-fg:#fff;
+  position:relative; display:inline-flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:17px 18px 17px 22px;
+  background:var(--bg); color:var(--fg); text-decoration:none;
+  font-stretch:85%; font-weight:600; font-size:14px; line-height:1;
+  letter-spacing:.12em; text-transform:uppercase;
+  overflow:hidden; isolation:isolate;
+  transition:color .45s var(--ease), box-shadow .45s var(--ease);
 }
-.btn--pieno{background:var(--alu); color:var(--ink)}
-.btn--pieno:hover,.btn--pieno:focus-visible{background:var(--blue); color:#fff; transform:translateY(-2px)}
-.btn--vuoto{color:var(--alu); box-shadow:inset 0 0 0 1.5px rgba(233,232,228,.34)}
-.btn--vuoto:hover,.btn--vuoto:focus-visible{box-shadow:inset 0 0 0 1.5px var(--blue-lite); color:var(--blue-lite); transform:translateY(-2px)}
-
-/* ── profilo altimetrico: la salita verso il lancio ───────── */
-.salita{position:relative; margin-top:auto}
-.salita svg{display:block; width:100%; height:clamp(104px,15vh,180px)}
-.tracciato{fill:none; stroke:rgba(233,232,228,.5); stroke-width:3; stroke-linecap:round; stroke-dasharray:7 11}
-.fatto{fill:none; stroke:var(--blue); stroke-width:5; stroke-linecap:round}
-.quota{fill:rgba(43,59,255,.09)}
-.griglia{stroke:var(--line); stroke-width:1}
-.pin{fill:var(--alu)}
-.alone{fill:rgba(233,232,228,.18)}
-.tappa{
-  position:absolute; display:flex; align-items:center; gap:8px;
-  font-family:var(--f-display); font-weight:700;
-  font-size:clamp(11px,1.05vw,13px); letter-spacing:.18em; text-transform:uppercase;
-  color:var(--muted); white-space:nowrap;
+.btn::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--hv); transform:translateX(-101%); transition:transform .6s var(--ease)}
+.btn:hover,.btn:focus-visible{color:var(--hv-fg)}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn__gear{width:20px; height:20px; flex:none; transition:transform .9s var(--ease)}
+.btn:hover .btn__gear,.btn:focus-visible .btn__gear{transform:rotate(240deg)}
+.link{
+  display:inline-flex; align-items:center; gap:10px; padding:6px 0 9px; color:var(--ink);
+  font-stretch:85%; font-weight:600; font-size:14px; letter-spacing:.12em;
+  text-transform:uppercase; text-decoration:none;
+  background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px) 0 100% / 100% 2px no-repeat;
 }
-.tappa--via{left:var(--pad); bottom:10px}
-.tappa--vetta{right:var(--pad); top:6px; color:var(--alu)}
-.tappa--vetta::after{content:""; width:9px; height:9px; background:var(--blue); display:block}
-.tappa--via::before{content:""; width:9px; height:9px; background:var(--kraft); display:block}
+.link:hover,.link:focus-visible{color:var(--blue); animation:catena .45s linear infinite}
+@keyframes catena{to{background-position-x:10px}}
 
-/* ── piede ─────────────────────────────────────────────────── */
-.piede{
-  display:flex; flex-wrap:wrap; gap:8px 28px; justify-content:space-between;
-  padding:16px var(--pad) clamp(18px,3vw,26px);
+/* --------------------------------------------------------------- scheda contatti */
+.facts{margin:0; display:grid; gap:0; border-top:1px solid var(--line)}
+.facts > div{display:grid; grid-template-columns:88px 1fr; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px}
+.facts dt{font-stretch:85%; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:2px}
+.facts dd{margin:0; display:flex; align-items:center; gap:6px}
+.facts a{color:inherit; text-decoration:none}
+.facts a:hover{color:var(--blue)}
+
+/* --------------------------------------------------------------- impaginato: testo a sinistra, bici a destra */
+.hero{flex:1; display:flex; flex-direction:column; min-height:0}
+.hero__head{padding-top:clamp(12px,2.4vh,32px)}
+.hero__body{
+  flex:1; min-height:0;
+  display:grid; grid-template-columns:1fr;
+  gap:clamp(24px,4vw,72px);
+  padding-top:clamp(14px,2.4vh,30px); padding-bottom:clamp(10px,1.6vh,20px);
+}
+.hero__aside{max-width:620px}
+.hero__cta{display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin:0 0 22px}
+.hero__drawing{margin:0; align-self:stretch; display:flex; align-items:flex-end; min-height:260px}
+.bike{width:100%; height:auto; max-height:min(58svh,680px); overflow:visible; cursor:ew-resize}
+
+@media (min-width:1024px){
+  .hero__body{grid-template-columns:minmax(300px,4fr) 8fr; grid-template-rows:minmax(0,1fr); align-items:center}
+  .hero__drawing{min-height:0; height:100%; overflow:hidden}
+  .hero__drawing .bike{width:100%; height:100%; max-height:none}
+}
+@media (min-width:1024px) and (min-height:720px){
+  body{height:100svh; overflow:hidden}
+  .hero{min-height:0}
+}
+
+/* --------------------------------------------------------------- piede */
+.foot{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 28px;
+  padding-top:14px; padding-bottom:clamp(14px,2.4vh,22px);
   border-top:1px solid var(--line);
-  font-size:12.5px; letter-spacing:.13em; text-transform:uppercase;
-  color:var(--muted);
+  font-stretch:85%; font-weight:600; font-size:11.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
 }
-.piede a{color:var(--alu); text-decoration:none; border-bottom:1.5px solid rgba(43,59,255,.75); padding-bottom:1px}
-.piede a:hover{color:var(--blue-lite); border-bottom-color:var(--blue-lite)}
 
-@keyframes sale{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+/* --------------------------------------------------------------- disegno tecnico (identico al sito) */
+.bike .ln{fill:none; stroke:var(--ink); stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round}
+.bike .ln--thin{stroke-width:2.2}
+.bike .ln--spoke{stroke-width:1.7}
+.bike .ln--teeth{stroke-width:7; stroke-dasharray:5 4}
+.bike .ln--lever{stroke-width:10}
+.bike .ln--cage{stroke-width:9}
+.bike .t{fill:none; stroke-linecap:round}
+.bk-tube-o .t,.bike .t--o{stroke:var(--ink)}
+.bk-tube-f .t,.bike .t--f{stroke:var(--alu)}
+.bike .solid{fill:var(--ink)}
+.bike .saddle{fill:var(--alu); stroke:var(--ink); stroke-width:3.5; stroke-linejoin:round}
+.bk-chain{fill:none; stroke:var(--ink); stroke-width:6; stroke-dasharray:8 6}
+.rimtxt{font-family:var(--f-text); font-stretch:85%; font-weight:700; font-size:21px; letter-spacing:5px; fill:var(--ink)}
+.dims .dim{fill:none; stroke:var(--blue); stroke-width:2}
+.dims .dim--ext{stroke-width:1.4; stroke-dasharray:6 6}
+.dims .dim--ground{stroke-width:2.4}
+.dims .dim--dot{fill:var(--blue); stroke:none}
+.dimtxt{font-family:var(--f-text); font-stretch:85%; font-weight:500; font-size:25px; letter-spacing:2.5px; fill:var(--blue)}
+.dimtxt--strong{font-weight:700}
 
+/* partenza nascosta, la riga comparirà disegnandosi */
+html.js .bk-ride, html.js .bike .dims{visibility:hidden}
+html.js .bike [data-show], html.js .bk-chain, html.js .bike .rimtxt,
+html.js .bike .dimtxt, html.js .bike .dim--tick, html.js .bike .dim--ext,
+html.js .bike .dim--dot, html.js .bike .ln--teeth, html.js .tblock{opacity:0}
+
+@media (max-width:1023px){
+  .hero__drawing{order:1}
+  .bike{max-height:46svh}
+}
 @media (max-width:700px){
-  .top{align-items:center}
-  .luogo{font-size:11px; letter-spacing:.16em; padding-top:0}
-  .azioni .btn{flex:1 1 100%; text-align:center}
-  .piede{flex-direction:column; gap:9px}
+  .status span{display:none}
+  .hero__cta .btn{width:100%}
+  .dimtxt,.tblock,.rimtxt{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation:none !important; transition:none !important}
+  .status__wheel{animation:none}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <img class="logo" src="img/logo-full.png" alt="12100 Cycling Studio">
-  <p class="luogo">Bike shop &amp; officina<br>Cuneo</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="2.25 2.25"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol></svg>
+
+<header class="wrap top">
+  <span class="logo" aria-label="12100 Cycling Studio">
+    <span class="logo__full" role="img" aria-label="12100 Cycling Studio"></span>
+  </span>
+  <p class="status">
+    <svg class="status__wheel" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>
+    <span>Bike shop &amp; officina · Cuneo</span>
+  </p>
 </header>
 
-<main class="centro">
-  <div class="testo">
-    <p class="insegna">Il nuovo sito è in costruzione</p>
+<main class="hero" id="main">
+  <div class="wrap hero__head">
+    <p class="kicker">Il nuovo sito è in costruzione</p>
+    <h1 class="hero__title"><span>Stiamo</span><span class="hero__l2">arrivando.</span></h1>
+  </div>
 
-    <h1><span>Stiamo</span><span>arrivando.</span></h1>
+  <div class="wrap hero__body">
+    <div class="hero__aside">
+      <p class="hero__lead">Catalogo, officina e prenotazione dei tagliandi: stiamo montando tutto pezzo per pezzo.</p>
+      <p class="hero__dealer">Nel frattempo l'officina lavora <strong>come sempre</strong>.</p>
 
-    <p class="sotto">Catalogo, officina e prenotazione dei tagliandi: stiamo montando tutto pezzo per pezzo, con la stessa cura che mettiamo in una bici nuova. <b>Nel frattempo siamo aperti come sempre</b> — passa in negozio o scrivici.</p>
+      <div class="hero__cta">
+        <a class="btn" href="tel:+393337648755"><span>Chiama l'officina</span><svg class="btn__gear" aria-hidden="true"><use href="#i-gear"/></svg></a>
+      </div>
 
-    <div class="azioni">
-      <a class="btn btn--pieno" href="tel:+393337648755">Chiamaci</a>
-      <a class="btn btn--vuoto" href="https://www.instagram.com/12100cyclingstudio/" target="_blank" rel="noopener">Seguici su Instagram</a>
+      <dl class="facts">
+        <div><dt>Dove</dt><dd>Via S. Giovanni Bosco 10, Cuneo</dd></div>
+        <div><dt>Telefono</dt><dd><a href="tel:+393337648755">333 764 8755</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/12100cyclingstudio/" target="_blank" rel="noopener">@12100cyclingstudio</a></dd></div>
+      </dl>
     </div>
+
+    <figure class="hero__drawing">
+    <svg class="bike" viewBox="-380 -1040 1840 1180" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Disegno tecnico di una bici da corsa con le quote di geometria: interasse 990 mm, stack 560 mm, reach 390 mm">
+<g class="bk-ride">
+<g class="bk-wheel bk-wheel--r">
+<circle class="ln" data-draw cx="0" cy="-340" r="340"/>
+<circle class="ln" data-draw cx="0" cy="-340" r="313"/>
+<circle class="ln ln--thin" data-draw cx="0" cy="-340" r="262"/>
+<g class="bk-rot" data-cx="0" data-cy="-340">
+<line class="ln ln--spoke" x1="30" y1="-340.8" x2="259.8" y2="-305.8" data-draw/>
+<line class="ln ln--spoke" x1="25.6" y1="-324.3" x2="242.1" y2="-239.7" data-draw/>
+<line class="ln ln--spoke" x1="26.4" y1="-325.7" x2="207.9" y2="-180.5" data-draw/>
+<line class="ln ln--spoke" x1="14.3" y1="-313.6" x2="159.5" y2="-132.1" data-draw/>
+<line class="ln ln--spoke" x1="15.7" y1="-314.4" x2="100.3" y2="-97.9" data-draw/>
+<line class="ln ln--spoke" x1="-0.8" y1="-310" x2="34.2" y2="-80.2" data-draw/>
+<line class="ln ln--spoke" x1="0.8" y1="-310" x2="-34.2" y2="-80.2" data-draw/>
+<line class="ln ln--spoke" x1="-15.7" y1="-314.4" x2="-100.3" y2="-97.9" data-draw/>
+<line class="ln ln--spoke" x1="-14.3" y1="-313.6" x2="-159.5" y2="-132.1" data-draw/>
+<line class="ln ln--spoke" x1="-26.4" y1="-325.7" x2="-207.9" y2="-180.5" data-draw/>
+<line class="ln ln--spoke" x1="-25.6" y1="-324.3" x2="-242.1" y2="-239.7" data-draw/>
+<line class="ln ln--spoke" x1="-30" y1="-340.8" x2="-259.8" y2="-305.8" data-draw/>
+<line class="ln ln--spoke" x1="-30" y1="-339.2" x2="-259.8" y2="-374.2" data-draw/>
+<line class="ln ln--spoke" x1="-25.6" y1="-355.7" x2="-242.1" y2="-440.3" data-draw/>
+<line class="ln ln--spoke" x1="-26.4" y1="-354.3" x2="-207.9" y2="-499.5" data-draw/>
+<line class="ln ln--spoke" x1="-14.3" y1="-366.4" x2="-159.5" y2="-547.9" data-draw/>
+<line class="ln ln--spoke" x1="-15.7" y1="-365.6" x2="-100.3" y2="-582.1" data-draw/>
+<line class="ln ln--spoke" x1="0.8" y1="-370" x2="-34.2" y2="-599.8" data-draw/>
+<line class="ln ln--spoke" x1="-0.8" y1="-370" x2="34.2" y2="-599.8" data-draw/>
+<line class="ln ln--spoke" x1="15.7" y1="-365.6" x2="100.3" y2="-582.1" data-draw/>
+<line class="ln ln--spoke" x1="14.3" y1="-366.4" x2="159.5" y2="-547.9" data-draw/>
+<line class="ln ln--spoke" x1="26.4" y1="-354.3" x2="207.9" y2="-499.5" data-draw/>
+<line class="ln ln--spoke" x1="25.6" y1="-355.7" x2="242.1" y2="-440.3" data-draw/>
+<line class="ln ln--spoke" x1="30" y1="-339.2" x2="259.8" y2="-374.2" data-draw/>
+<circle class="ln" data-draw cx="0" cy="-340" r="30"/>
+<circle class="ln ln--thin" cx="0" cy="-340" r="11"/>
+<circle class="ln" data-draw cx="0" cy="-340" r="70"/>
+<circle class="ln ln--thin" data-draw cx="0" cy="-340" r="54"/>
+<circle class="ln ln--thin" cx="62" cy="-340" r="4"/>
+<circle class="ln ln--thin" cx="31" cy="-286.3" r="4"/>
+<circle class="ln ln--thin" cx="-31" cy="-286.3" r="4"/>
+<circle class="ln ln--thin" cx="-62" cy="-340" r="4"/>
+<circle class="ln ln--thin" cx="-31" cy="-393.7" r="4"/>
+<circle class="ln ln--thin" cx="31" cy="-393.7" r="4"/>
+<circle class="ln ln--thin" cx="0" cy="-340" r="54"/>
+<circle class="ln ln--thin" cx="0" cy="-340" r="46"/>
+<circle class="ln ln--thin" cx="0" cy="-340" r="38"/>
+<line class="ln" x1="0" y1="-602" x2="0" y2="-576" data-draw/>
+<path id="bk-rim-r" fill="none" stroke="none" d="M -287 -340 a 287 287 0 1 1 574 0 a 287 287 0 1 1 -574 0"/>
+<text class="rimtxt"><textPath href="#bk-rim-r" startOffset="3%">12100 CYCLING STUDIO</textPath></text>
+<text class="rimtxt"><textPath href="#bk-rim-r" startOffset="53%">12100 CYCLING STUDIO</textPath></text>
+</g></g>
+<g class="bk-wheel bk-wheel--f">
+<circle class="ln" data-draw cx="990" cy="-340" r="340"/>
+<circle class="ln" data-draw cx="990" cy="-340" r="313"/>
+<circle class="ln ln--thin" data-draw cx="990" cy="-340" r="262"/>
+<g class="bk-rot" data-cx="990" data-cy="-340">
+<line class="ln ln--spoke" x1="1020" y1="-340.8" x2="1249.8" y2="-305.8" data-draw/>
+<line class="ln ln--spoke" x1="1015.6" y1="-324.3" x2="1232.1" y2="-239.7" data-draw/>
+<line class="ln ln--spoke" x1="1016.4" y1="-325.7" x2="1197.9" y2="-180.5" data-draw/>
+<line class="ln ln--spoke" x1="1004.3" y1="-313.6" x2="1149.5" y2="-132.1" data-draw/>
+<line class="ln ln--spoke" x1="1005.7" y1="-314.4" x2="1090.3" y2="-97.9" data-draw/>
+<line class="ln ln--spoke" x1="989.2" y1="-310" x2="1024.2" y2="-80.2" data-draw/>
+<line class="ln ln--spoke" x1="990.8" y1="-310" x2="955.8" y2="-80.2" data-draw/>
+<line class="ln ln--spoke" x1="974.3" y1="-314.4" x2="889.7" y2="-97.9" data-draw/>
+<line class="ln ln--spoke" x1="975.7" y1="-313.6" x2="830.5" y2="-132.1" data-draw/>
+<line class="ln ln--spoke" x1="963.6" y1="-325.7" x2="782.1" y2="-180.5" data-draw/>
+<line class="ln ln--spoke" x1="964.4" y1="-324.3" x2="747.9" y2="-239.7" data-draw/>
+<line class="ln ln--spoke" x1="960" y1="-340.8" x2="730.2" y2="-305.8" data-draw/>
+<line class="ln ln--spoke" x1="960" y1="-339.2" x2="730.2" y2="-374.2" data-draw/>
+<line class="ln ln--spoke" x1="964.4" y1="-355.7" x2="747.9" y2="-440.3" data-draw/>
+<line class="ln ln--spoke" x1="963.6" y1="-354.3" x2="782.1" y2="-499.5" data-draw/>
+<line class="ln ln--spoke" x1="975.7" y1="-366.4" x2="830.5" y2="-547.9" data-draw/>
+<line class="ln ln--spoke" x1="974.3" y1="-365.6" x2="889.7" y2="-582.1" data-draw/>
+<line class="ln ln--spoke" x1="990.8" y1="-370" x2="955.8" y2="-599.8" data-draw/>
+<line class="ln ln--spoke" x1="989.2" y1="-370" x2="1024.2" y2="-599.8" data-draw/>
+<line class="ln ln--spoke" x1="1005.7" y1="-365.6" x2="1090.3" y2="-582.1" data-draw/>
+<line class="ln ln--spoke" x1="1004.3" y1="-366.4" x2="1149.5" y2="-547.9" data-draw/>
+<line class="ln ln--spoke" x1="1016.4" y1="-354.3" x2="1197.9" y2="-499.5" data-draw/>
+<line class="ln ln--spoke" x1="1015.6" y1="-355.7" x2="1232.1" y2="-440.3" data-draw/>
+<line class="ln ln--spoke" x1="1020" y1="-339.2" x2="1249.8" y2="-374.2" data-draw/>
+<circle class="ln" data-draw cx="990" cy="-340" r="30"/>
+<circle class="ln ln--thin" cx="990" cy="-340" r="11"/>
+<circle class="ln" data-draw cx="990" cy="-340" r="80"/>
+<circle class="ln ln--thin" data-draw cx="990" cy="-340" r="64"/>
+<circle class="ln ln--thin" cx="1062" cy="-340" r="4"/>
+<circle class="ln ln--thin" cx="1026" cy="-277.6" r="4"/>
+<circle class="ln ln--thin" cx="954" cy="-277.6" r="4"/>
+<circle class="ln ln--thin" cx="918" cy="-340" r="4"/>
+<circle class="ln ln--thin" cx="954" cy="-402.4" r="4"/>
+<circle class="ln ln--thin" cx="1026" cy="-402.4" r="4"/>
+<line class="ln" x1="990" y1="-602" x2="990" y2="-576" data-draw/>
+<path id="bk-rim-f" fill="none" stroke="none" d="M 703 -340 a 287 287 0 1 1 574 0 a 287 287 0 1 1 -574 0"/>
+<text class="rimtxt"><textPath href="#bk-rim-f" startOffset="3%">12100 CYCLING STUDIO</textPath></text>
+<text class="rimtxt"><textPath href="#bk-rim-f" startOffset="53%">12100 CYCLING STUDIO</textPath></text>
+</g></g>
+<path class="bk-chain" d="M 0 -386 L 404 -376 A 106 106 0 0 1 404 -164 L 30 -220 A 12 12 0 0 1 20 -242 L 0 -294 A 46 46 0 1 1 0 -386 Z"/>
+<g class="bk-tube-o">
+<line class="t" x1="404" y1="-270" x2="0" y2="-340" stroke-width="29" data-draw/>
+<line class="t" x1="0" y1="-340" x2="282" y2="-682" stroke-width="25" data-draw/>
+<line class="t" x1="404" y1="-270" x2="830" y2="-702" stroke-width="53" data-draw/>
+<line class="t" x1="404" y1="-270" x2="256" y2="-769" stroke-width="43" data-draw/>
+<line class="t" x1="256" y1="-769" x2="197" y2="-972" stroke-width="31" data-draw/>
+<line class="t" x1="792" y1="-812" x2="258" y2="-757" stroke-width="37" data-draw/>
+<line class="t" x1="794" y1="-830" x2="783" y2="-884" stroke-width="43" data-draw/>
+<line class="t" x1="785" y1="-866" x2="897" y2="-858" stroke-width="37" data-draw/>
+<line class="t" x1="790" y1="-848" x2="840" y2="-682" stroke-width="53" data-draw/>
+<path class="t" d="M 838 -690 Q 928 -505 990 -340" stroke-width="33" data-draw/>
+<path class="t" d="M 895 -858 L 946 -860 C 1000 -862 1014 -804 992 -768 C 977 -744 952 -737 920 -741" stroke-width="29" data-draw/>
+</g>
+<g class="bk-tube-f">
+<line class="t" x1="404" y1="-270" x2="0" y2="-340" stroke-width="22" data-draw/>
+<line class="t" x1="0" y1="-340" x2="282" y2="-682" stroke-width="18" data-draw/>
+<line class="t" x1="404" y1="-270" x2="830" y2="-702" stroke-width="46" data-draw/>
+<line class="t" x1="404" y1="-270" x2="256" y2="-769" stroke-width="36" data-draw/>
+<line class="t" x1="256" y1="-769" x2="197" y2="-972" stroke-width="24" data-draw/>
+<line class="t" x1="792" y1="-812" x2="258" y2="-757" stroke-width="30" data-draw/>
+<line class="t" x1="794" y1="-830" x2="783" y2="-884" stroke-width="36" data-draw/>
+<line class="t" x1="785" y1="-866" x2="897" y2="-858" stroke-width="30" data-draw/>
+<line class="t" x1="790" y1="-848" x2="840" y2="-682" stroke-width="46" data-draw/>
+<path class="t" d="M 838 -690 Q 928 -505 990 -340" stroke-width="26" data-draw/>
+<path class="t" d="M 895 -858 L 946 -860 C 1000 -862 1014 -804 992 -768 C 977 -744 952 -737 920 -741" stroke-width="22" data-draw/>
+</g>
+<path class="solid" data-show d="M 952 -859 Q 968 -896 1002 -884 Q 1010 -866 994 -846 Z"/>
+<path class="ln ln--lever" data-draw d="M 994 -860 Q 1014 -820 986 -776"/>
+<path class="saddle" data-draw d="M 58 -980 C 58 -1001 112 -1006 184 -1001 L 326 -989 C 342 -988 342 -978 326 -976 L 184 -969 C 122 -965 70 -961 58 -980 Z"/>
+<line class="ln ln--thin" x1="112" y1="-968" x2="288" y2="-973" data-draw/>
+<rect class="solid" data-show x="52" y="-336" width="56" height="22" rx="6" transform="rotate(9.8 80 -325)"/>
+<rect class="solid" data-show x="948" y="-428" width="22" height="58" rx="6" transform="rotate(-24 959 -399)"/>
+<path class="solid" data-show d="M 2 -336 L 22 -332 L 18 -300 L 4 -302 Z"/>
+<line class="ln ln--cage" x1="12" y1="-300" x2="30" y2="-232" data-draw/>
+<circle class="ln" data-draw cx="12" cy="-300" r="12"/>
+<circle class="ln" data-draw cx="30" cy="-232" r="12"/>
+<g class="bk-crank" data-cx="404" data-cy="-270">
+<circle class="ln ln--teeth" cx="404" cy="-270" r="108"/>
+<circle class="ln" data-draw cx="404" cy="-270" r="104"/>
+<circle class="ln ln--thin" data-draw cx="404" cy="-270" r="74"/>
+<line class="ln" x1="421" y1="-253" x2="456.3" y2="-217.7" data-draw/>
+<line class="ln" x1="387" y1="-253" x2="351.7" y2="-217.7" data-draw/>
+<line class="ln" x1="387" y1="-287" x2="351.7" y2="-322.3" data-draw/>
+<line class="ln" x1="421" y1="-287" x2="456.3" y2="-322.3" data-draw/>
+<line class="t t--o" x1="404" y1="-270" x2="553" y2="-184" stroke-width="35" data-draw/>
+<line class="t t--f" x1="404" y1="-270" x2="553" y2="-184" stroke-width="28" data-draw/>
+<circle class="ln" data-draw cx="404" cy="-270" r="24"/>
+<rect class="solid bk-pedal" data-show data-cx="553" data-cy="-184" x="509" y="-193" width="88" height="18" rx="7"/>
+</g>
+</g>
+<g class="dims">
+<line class="dim dim--ground" data-draw x1="-360" y1="0" x2="1390" y2="0"/>
+<line class="dim dim--ext" x1="0" y1="-318" x2="0" y2="96"/>
+<line class="dim dim--ext" x1="990" y1="-318" x2="990" y2="96"/>
+<line class="dim" data-draw x1="0" y1="72" x2="990" y2="72"/>
+<line class="dim dim--tick" x1="-12" y1="84" x2="12" y2="60"/>
+<line class="dim dim--tick" x1="978" y1="84" x2="1002" y2="60"/>
+<text class="dimtxt" x="495" y="58" text-anchor="middle">INTERASSE 990</text>
+<line class="dim dim--ext" x1="404" y1="-270" x2="794" y2="-270"/>
+<line class="dim dim--ext" x1="794" y1="-270" x2="794" y2="-830"/>
+<line class="dim dim--tick" x1="782" y1="-818" x2="806" y2="-842"/>
+<line class="dim dim--tick" x1="782" y1="-258" x2="806" y2="-282"/>
+<line class="dim dim--tick" x1="392" y1="-258" x2="416" y2="-282"/>
+<text class="dimtxt" x="600" y="-284" text-anchor="middle">REACH 390</text>
+<text class="dimtxt" transform="translate(774 -756) rotate(-90)" text-anchor="middle">STACK 560</text>
+<line class="dim dim--ext" x1="838" y1="-687" x2="958" y2="-687"/>
+<path class="dim" data-draw d="M 924 -687 A 86 86 0 0 1 863.1 -604.8"/>
+<text class="dimtxt" x="936" y="-626">73°</text>
+<line class="dim dim--ext" x1="404" y1="-270" x2="284" y2="-270"/>
+<path class="dim" data-draw d="M 308 -270 A 96 96 0 0 1 376.7 -362"/>
+<text class="dimtxt" x="300" y="-318" text-anchor="end">73,5°</text>
+<polyline class="dim" data-draw points="1234,-578 1296,-660 1380,-660"/>
+<circle class="dim dim--dot" cx="1234" cy="-578" r="6"/>
+<text class="dimtxt" x="1300" y="-674">700 × 28C</text>
+<g class="tblock">
+<rect class="dim" x="1060" y="24" width="330" height="104"/>
+<line class="dim" x1="1060" y1="60" x2="1390" y2="60"/>
+<line class="dim" x1="1060" y1="94" x2="1390" y2="94"/>
+<text class="dimtxt dimtxt--strong" x="1074" y="50">12100 CYCLING STUDIO</text>
+<text class="dimtxt" x="1074" y="85">TAV. 01 · STRADA · TG. 56</text>
+<text class="dimtxt" x="1074" y="119">QUOTE IN MM · CUNEO</text>
+</g>
+</g>
+</svg>
+    </figure>
   </div>
 </main>
 
-<section class="salita" aria-label="Il nuovo sito è in lavorazione">
-  <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <g class="griglia" vector-effect="non-scaling-stroke">
-      <line x1="0" y1="50"  x2="1200" y2="50"  vector-effect="non-scaling-stroke"></line>
-      <line x1="0" y1="110" x2="1200" y2="110" vector-effect="non-scaling-stroke"></line>
-    </g>
-    <path class="quota" d="M0,172 C150,166 230,146 340,138 C470,128 540,110 650,98 C780,84 860,58 980,42 C1070,44 1130,38 1200,34 L1200,200 L0,200 Z"></path>
-    <path id="profilo" class="tracciato"
-      d="M0,172 C150,166 230,146 340,138 C470,128 540,110 650,98 C780,84 860,58 980,42 C1070,44 1130,38 1200,34"></path>
-    <path id="percorso" class="fatto"
-      d="M0,172 C150,166 230,146 340,138 C470,128 540,110 650,98 C780,84 860,58 980,42 C1070,44 1130,38 1200,34"></path>
-    <circle id="alone" class="alone" cx="0" cy="172" r="16"></circle>
-    <circle id="segnale" class="pin" cx="0" cy="172" r="6"></circle>
-  </svg>
-  <span class="tappa tappa--via">Officina aperta</span>
-  <span class="tappa tappa--vetta">Sito online</span>
-</section>
-
-<footer class="piede">
-  <span>Via San Giovanni Bosco 10, Cuneo</span>
-  <span><a href="tel:+393337648755">333 764 8755</a></span>
+<footer class="wrap foot">
+  <span>Sito in allestimento</span>
   <span>© 12100 Cycling Studio</span>
 </footer>
 
 <script>
+document.documentElement.className += ' js';
 (function(){
-  var linea = document.getElementById('percorso');
-  var segno = document.getElementById('segnale');
-  var guida = document.getElementById('profilo');
-  if(!linea || !linea.getTotalLength) return;
+  var svg = document.querySelector('.bike');
+  if (!svg) return;
 
-  var L = linea.getTotalLength();
-  linea.style.strokeDasharray = L;
+  var ride  = svg.querySelector('.bk-ride');
+  var dims  = svg.querySelector('.dims');
+  var rots  = [].slice.call(svg.querySelectorAll('.bk-rot'));
+  var crank = svg.querySelector('.bk-crank');
+  var pedal = svg.querySelector('.bk-pedal');
+  var chain = svg.querySelector('.bk-chain');
 
-  var ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var meta = 0.62;                       // a che punto siamo dei lavori
-  var inizio = null, durata = 2200;
+  var q = function(sel){ return [].slice.call(svg.querySelectorAll(sel)); };
+  var tratti = function(sel){ return q(sel).filter(function(el){ return el.hasAttribute('data-draw'); }); };
 
-  var alone = document.getElementById('alone');
-
-  function posa(q){
-    linea.style.strokeDashoffset = L * (1 - q);
-    var p = linea.getPointAtLength(L * q);
-    segno.setAttribute('cx', p.x); segno.setAttribute('cy', p.y);
-    alone.setAttribute('cx', p.x); alone.setAttribute('cy', p.y);
+  // Ruota r=340 e rapporto 52/17: le ruote, la corona e la catena restano in sincrono.
+  var giro = 0;
+  function muovi(x){
+    var gradi = (x / 340) * (180 / Math.PI);
+    rots.forEach(function(r){
+      r.setAttribute('transform', 'rotate(' + gradi.toFixed(2) + ' ' + r.dataset.cx + ' ' + r.dataset.cy + ')');
+    });
+    var c = gradi / 3.06;
+    crank.setAttribute('transform', 'rotate(' + c.toFixed(2) + ' 404 -270)');
+    pedal.setAttribute('transform', 'rotate(' + (-c).toFixed(2) + ' ' + pedal.dataset.cx + ' ' + pedal.dataset.cy + ')');
+    chain.style.strokeDashoffset = (-(x / 340) * 46).toFixed(2);
   }
 
-  if(ridotto){ posa(meta); return; }
+  var fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  posa(0);
-  requestAnimationFrame(function passo(t){
-    if(inizio === null) inizio = t;
-    var q = Math.min((t - inizio) / durata, 1);
-    posa(meta * (1 - Math.pow(1 - q, 3)));   // frena in salita, come sui tornanti
-    if(q < 1) requestAnimationFrame(passo);
+  // Il disegno si costruisce da solo, come sul sito.
+  var tutti = q('[data-draw]');
+  tutti.forEach(function(el){
+    var L = el.getTotalLength();
+    el.style.strokeDasharray = L + ' ' + (L + 2);
+    el.style.strokeDashoffset = L + 1;
   });
+  ride.style.visibility = 'visible';
+  dims.style.visibility = 'visible';
+
+  function disegna(els, inizio, durata, passo){
+    els.forEach(function(el, i){
+      el.style.transition = 'stroke-dashoffset ' + durata + 's cubic-bezier(.65,0,.35,1) ' + (inizio + i * passo) + 's';
+      el.style.strokeDashoffset = '0';
+    });
+  }
+  function svela(els, inizio, durata, passo){
+    els.forEach(function(el, i){
+      el.style.transition = 'opacity ' + durata + 's linear ' + (inizio + i * passo) + 's';
+      el.style.opacity = '1';
+    });
+  }
+
+  if (fermo){
+    tutti.forEach(function(el){ el.style.strokeDashoffset = '0'; });
+    q('[data-show], .ln--teeth, .rimtxt, .dimtxt, .dim--tick, .dim--ext, .dim--dot, .tblock')
+      .concat([chain]).forEach(function(el){ el.style.opacity = '1'; });
+    return;
+  }
+
+  var o = q('.bk-tube-o .t'), f = q('.bk-tube-f .t');
+
+  disegna(tratti('.dim--ground'), 0.25, 1.0, 0);
+  disegna(tratti('.bk-wheel > circle'), 0.40, 1.2, 0.07);
+  o.forEach(function(el, i){ disegna([el, f[i]], 0.80 + i * 0.075, 0.75, 0); });
+  disegna(tratti('.ln--spoke'), 1.15, 0.45, 0.008);
+  disegna(tratti('.bk-rot circle, .bk-crank .ln, .bk-crank .t'), 1.35, 0.70, 0.03);
+  disegna(tratti('.saddle, .ln--lever, .ln--cage, .ln--thin, .bk-ride > circle'), 1.60, 0.60, 0.03);
+  svela(q('[data-show], .ln--teeth'), 1.85, 0.50, 0.04);
+  svela([chain].concat(q('.rimtxt')), 2.05, 0.60, 0);
+  disegna(tratti('.dims .dim:not(.dim--ground)'), 2.00, 0.80, 0.06);
+  svela(q('.dim--ext, .dim--tick, .dim--dot'), 2.15, 0.50, 0.02);
+  svela(q('.dimtxt'), 2.35, 0.50, 0.06);
+  svela([svg.querySelector('.tblock')], 2.55, 0.60, 0);
+
+  // Finito il disegno, la bici si mette a pedalare: resta ferma, girano ruote, corona e catena.
+  var libera = 0, w = 0, t0 = null;
+  function passo(t){
+    if (t0 === null) t0 = t;
+    var dt = Math.min((t - t0) / 1000, 0.05);
+    t0 = t;
+    giro += 440 * dt;           // ruota: un giro ogni ~4,9 secondi, pedalata lenta
+    if (Math.abs(w) > 0.01){ libera += w * dt * 60; w *= Math.pow(0.972, dt * 60); }
+    muovi(giro + libera);
+    requestAnimationFrame(passo);
+  }
+  setTimeout(function(){ requestAnimationFrame(passo); }, 2900);
+
+  // Passando il dito o il mouse sul disegno le ruote prendono velocità e poi rallentano.
+  var ultimo = null;
+  svg.addEventListener('pointermove', function(e){
+    if (ultimo !== null) w = Math.max(-420, Math.min(420, w + (e.clientX - ultimo) * 3));
+    ultimo = e.clientX;
+  });
+  svg.addEventListener('pointerleave', function(){ ultimo = null; });
 })();
 </script>
 
