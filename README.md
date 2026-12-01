@@ -23,7 +23,7 @@ python3 tools/versiona.py && git add -A && git commit -m "Aggiornamento sito" &&
 
 Le bici in rastrelliera non si scrivono più a mano in `index.html`: stanno in
 `data/bici.json` e le gestisce lo zio dal pannello
-[Gestione bici](https://github.com/andreamario04040-ship-it/12100-gestione-bici),
+[Gestione bici](https://github.com/andrea-mariotticv/12100-gestione-bici),
 che è un sito a parte, fuori da questo dominio.
 
 Quando il pannello pubblica, scrive `data/bici.json` (e le foto in `assets/img/bici/`).
